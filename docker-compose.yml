@@ -1,0 +1,15 @@
+version: '3.8'
+services:
+  mytb:
+    image: "thingsboard/tb-postgres:latest"
+    ports:
+      - "8080:8080"
+      - "1883:1883"
+      - "9001:9001"
+      - "5683:5683/udp"
+    environment:
+      TB_QUEUE_TYPE: kafka # For high-load industrial use
+    volumes:
+      - ./tb-data:/data
+      - ./tb-logs:/var/log/thingsboard
+    restart: always
